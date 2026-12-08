@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zine Press: download the test version</title>
+<meta name="description" content="Lay out, fold and print photo zines on your Mac. Free test version.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#FBF3E4;--ink:#1E1A16;--y:#F2B632;--r:#E5472F;--t:#2F9E8F;--mute:#6f665d;--line:#e6dac4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Fraunces',Georgia,serif}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* top */
+header{display:flex;align-items:center;gap:12px;padding:22px 0}
+header img{width:40px;height:40px}
+header b{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-.01em}
+header .tag{margin-left:auto;font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:99px;padding:3px 11px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 64px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(42px,6.4vw,72px);line-height:.98;letter-spacing:-.025em;margin:0 0 18px}
+h1 em{font-style:italic;font-weight:600;color:var(--r)}
+.lead{font-size:20px;color:#3d3630;margin:0 0 30px;max-width:30em}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--r);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:17px 28px 17px 24px;border-radius:16px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.dl:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.dl:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.dl svg{width:22px;height:22px}
+.meta{margin-top:16px;font-size:14px;color:var(--mute)}
+.meta span+span::before{content:"·";margin:0 7px}
+.notmac{display:none;margin-top:18px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:15px;max-width:30em}
+.notmac.on{display:block}
+
+/* riso zines */
+.art{position:relative;height:420px}
+.z{position:absolute;width:190px;height:260px;border:3px solid var(--ink);border-radius:4px;mix-blend-mode:multiply;overflow:hidden}
+.z::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(30,26,22,.22) 1px,transparent 1.4px) 0 0/6px 6px}
+.z i{position:absolute;left:16px;right:16px;font-style:normal;font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:.9}
+.z1{background:var(--t);left:4%;top:40px;transform:rotate(-9deg)}
+.z1 i{top:18px;font-size:34px;color:var(--bg)}
+.z2{background:var(--y);left:34%;top:4px;transform:rotate(6deg)}
+.z2 i{top:18px;font-size:26px}
+.z2 b{position:absolute;left:24px;right:24px;top:84px;bottom:24px;border-radius:50% 50% 4px 4px;background:var(--r);mix-blend-mode:multiply}
+.z3{background:var(--r);left:26%;top:180px;transform:rotate(-2deg);width:210px;height:220px}
+.z3 i{bottom:16px;left:auto;right:18px;font-size:44px;color:var(--bg)}
+.z3 b{position:absolute;left:-30px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--y);mix-blend-mode:multiply}
+.fold{position:absolute;right:2%;bottom:6px;font-size:13px;font-weight:600;transform:rotate(4deg);background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px}
+
+/* install */
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:36em}
+.tabs{display:inline-flex;background:#efe4d0;border-radius:12px;padding:4px;margin-bottom:26px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--y);border:2px solid var(--ink);font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:24px}
+.steps li.c2::before{background:var(--t);color:var(--bg)}
+.steps li.c3::before{background:var(--r);color:#fff}
+.steps h3{margin:2px 0 4px;font-size:19px}
+.steps p{margin:0;color:#3d3630}
+.steps p+p{margin-top:8px}
+.btnlike{display:inline-block;font-size:14px;font-weight:600;background:#e9e9ee;border:1px solid #c9c9d0;border-radius:7px;padding:1px 9px;white-space:nowrap}
+.btnlike.blue{background:#0a7cff;border-color:#0a7cff;color:#fff}
+.path{font-weight:600;white-space:nowrap}
+.say{display:block;margin:10px 0 2px;padding:10px 14px;border-left:4px solid var(--ink);background:var(--bg);border-radius:0 10px 10px 0;font-size:15px}
+[hidden]{display:none!important}
+.done{margin-top:22px;display:flex;gap:14px;align-items:center;background:var(--t);color:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:18px 22px;font-weight:600}
+.done svg{flex:none;width:28px;height:28px}
+
+/* why + news */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px 24px}
+.card h3{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:0 0 8px}
+.card p{margin:0 0 10px;color:#3d3630}
+.card p:last-child{margin-bottom:0}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+#notes{margin:0;padding-left:20px;color:#3d3630}
+#notes li{margin:3px 0}
+footer{padding:28px 0 48px;font-size:13px;color:var(--mute);border-top:2px solid var(--ink)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:12px}
+  .art{height:300px;order:-1;transform:scale(.72);transform-origin:top left;margin-bottom:0}
+  .cols{grid-template-columns:1fr}
+  .steps li{grid-template-columns:1fr;gap:12px}
+  h2{font-size:31px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.svg" alt="">
+    <b>Zine Press</b>
+    <span class="tag">Test version</span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Make photo zines <em>on your Mac.</em></h1>
+      <p class="lead">Drop in your photos, lay out the pages, and print a sheet that folds into a little book. Zine Press works out which page goes where.</p>
+      <a class="dl" id="dl" href="https://github.com/storedmule9-code/zine-press-releases/releases/latest/download/Zine-Press.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+        Download for Mac
+      </a>
+      <div class="meta"><span id="ver">Free test version</span><span>macOS 13 or later</span><span>Apple Silicon and Intel</span></div>
+      <div class="notmac" id="notmac">Zine Press is a Mac app for now (iPhone and iPad are on the way). Open this page on your Mac to download it.</div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="z z1"><i>Half<br>Dome</i></div>
+      <div class="z z2"><i>Summer<br>No. 3</i><b></b></div>
+      <div class="z z3"><i>Riso</i><b></b></div>
+      <span class="fold">8 pages · 1 sheet · 1 fold</span>
+    </div>
+  </div>
+
+  <section id="install">
+    <h2>Install it in a minute</h2>
+    <p class="sub">This test version isn't registered with Apple yet, so your Mac asks you to confirm the first time you open it. You only do this once.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-os="new">macOS 15 Sequoia or later</button>
+      <button role="tab" aria-selected="false" data-os="old">macOS 13 or 14</button>
+    </div>
+
+    <ol class="steps">
+      <li><div>
+        <h3>Drag it into Applications</h3>
+        <p>Open <b>Zine-Press.dmg</b> from your Downloads. In the window that opens, drag the Zine Press icon onto the Applications folder.</p>
+      </div></li>
+
+      <li data-os="new" class="c2"><div>
+        <h3>Open it once, then click Done</h3>
+        <p>Open Zine Press from your Applications folder. Your Mac shows a message like this:</p>
+        <span class="say">"Zine Press" Not Opened. Apple could not verify "Zine Press" is free of malware…</span>
+        <p>Click <span class="btnlike">Done</span>. Don't move it to the Trash.</p>
+      </div></li>
+      <li data-os="new" class="c3"><div>
+        <h3>Click Open Anyway</h3>
+        <p>Open <span class="path">System Settings › Privacy &amp; Security</span> and scroll down to <b>Security</b>. Next to <i>"Zine Press" was blocked to protect your Mac</i>, click <span class="btnlike">Open Anyway</span>.</p>
+        <p>Your Mac asks once more: click <span class="btnlike blue">Open Anyway</span> and enter your Mac's password.</p>
+      </div></li>
+
+      <li data-os="old" class="c2" hidden><div>
+        <h3>Right-click, then Open</h3>
+        <p>In your Applications folder, right-click (or Control-click) Zine Press and choose <b>Open</b>.</p>
+      </div></li>
+      <li data-os="old" class="c3" hidden><div>
+        <h3>Click Open</h3>
+        <p>Your Mac says it can't check the app for malicious software. Click <span class="btnlike blue">Open</span>.</p>
+        <p>If there's no Open button, go to <span class="path">System Settings › Privacy &amp; Security</span> and click <span class="btnlike">Open Anyway</span>.</p>
+      </div></li>
+    </ol>
+
+    <div class="done">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+      <span>That's it. From now on Zine Press opens normally, and new versions install from inside the app.</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="card">
+        <h3>Why the extra step?</h3>
+        <p>Apps from outside the App Store are normally registered with Apple, which costs a yearly fee. This early test version isn't yet, so macOS can't check who made it and asks you to confirm.</p>
+        <p>The step goes away once Zine Press is registered.</p>
+      </div>
+      <div class="card">
+        <h3>Still won't open?</h3>
+        <p>If your Mac says the app is <i>damaged</i>, or there's no Open Anyway button, open the Terminal app and paste this line, then press Return:</p>
+        <p><code>xattr -dr com.apple.quarantine "/Applications/Zine Press.app"</code></p>
+        <p>Then open Zine Press again. Questions or feedback? Tell the person who sent you this link.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" hidden>
+    <h2>What's new in <span id="nver"></span></h2>
+    <ul id="notes"></ul>
+  </section>
+
+  <footer>Zine Press test version. Fonts: Fraunces, SIL Open Font License (<a href="fonts/OFL-Fraunces.txt">licence</a>).</footer>
+</div>
+
+<script>
+// Tabs: macOS 15+ vs 13–14
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.steps li[data-os]').forEach(li => li.hidden = li.dataset.os !== b.dataset.os);
+});
+
+// Not on a Mac (iPads also say "Macintosh" but have touch)
+const ua = navigator.userAgent;
+if (!/Macintosh/.test(ua) || navigator.maxTouchPoints > 1) document.getElementById('notmac').classList.add('on');
+
+// Version and notes of the latest release
+fetch('https://api.github.com/repos/storedmule9-code/zine-press-releases/releases/latest')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(r => {
+    const v = r.tag_name.replace(/^v/, '');
+    const d = new Date(r.published_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+    document.getElementById('ver').textContent = `Version ${v} · ${d}`;
+    const lines = (r.body || '').split(/\n+/).map(s => s.replace(/^[-*•]\s*/, '').trim()).filter(Boolean);
+    if (!lines.length) return;
+    document.getElementById('nver').textContent = v;
+    const ul = document.getElementById('notes');
+    lines.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    document.getElementById('news').hidden = false;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
